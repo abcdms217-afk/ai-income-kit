@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Income Kit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+<div id="app"></div>
+
+<script>
+let user = localStorage.getItem("user");
+let isPro = localStorage.getItem("pro");
+
+function render() {
+  const app = document.getElementById("app");
+
+  if (!user) {
+    app.innerHTML = `
+      <div class="max-w-md mx-auto bg-white p-6 rounded shadow">
+        <h1 class="text-xl font-bold mb-2">AI Income Kit</h1>
+        <p class="mb-4">Earn your first ₱1,000 using AI in 14 days.</p>
+        <input id="email" placeholder="Enter your email" class="w-full border p-2 mb-3" />
+        <button onclick="login()" class="w-full bg-black text-white p-2 rounded">Get Started</button>
+      </div>
+    `;
+  } else {
+    app.innerHTML = `
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex justify-between">
+          <h1 class="text-2xl font-bold">Dashboard</h1>
+          <button onclick="logout()" class="text-red-500">Logout</button>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow">
+          <h2 class="font-semibold">Daily Tasks</h2>
+          <ul class="list-disc ml-5 text-sm">
+            <li>Create Fiverr/Upwork account</li>
+            <li>Post 1 AI service gig</li>
+            <li>Send 20 outreach messages</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow">
+          <h2 class="font-semibold">Free Template</h2>
+          <div class="bg-gray-100 p-2 text-xs mt-2">
+            Hi! I help businesses grow using AI-generated content. I’d love to offer you a free sample. Interested?
+          </div>
+        </div>
+
+        ${!isPro ? `
+        <div class="bg-white p-4 rounded shadow">
+          <h2 class="font-semibold">🔒 Upgrade to PRO</h2>
+          <p class="text-sm">Unlock all income systems.</p>
+          <button onclick="upgrade()" class="bg-green-600 text-white p-2 mt-2 rounded">Upgrade Now</button>
+        </div>
+        ` : `
+        <div class="bg-white p-4 rounded shadow">
+          <h2 class="font-semibold">Pro System #1</h2>
+          <p class="text-sm">AI Social Media Service</p>
+          <div class="bg-gray-100 p-2 text-xs mt-2">30 posts in 3 days using AI</div>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow">
+          <h2 class="font-semibold">Pro System #2</h2>
+          <p class="text-sm">AI Blog Writing</p>
+          <div class="bg-gray-100 p-2 text-xs mt-2">SEO blog posts fast</div>
+        </div>
+        `}
+      </div>
+    `;
+  }
+}
+
+function login() {
+  const email = document.getElementById("email").value;
+  if (!email) return alert("Enter email");
+  localStorage.setItem("user", email);
+  user = email;
+  render();
+}
+
+function logout() {
+  localStorage.removeItem("user");
+  user = null;
+  render();
+}
+
+function upgrade() {
+  alert("Simulated payment success!");
+  localStorage.setItem("pro", "true");
+  isPro = true;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
